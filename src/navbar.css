@@ -1,0 +1,101 @@
+/* Navbar link hover effect - gold on hover */
+.navbar-link {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.navbar-link:hover {
+  transform: scale(1.05);
+}
+
+/* Text becomes gold on hover */
+.navbar-link:hover {
+  color: #d4a84b;
+}
+
+/* Gold underline on hover */
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4a84b, transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.navbar-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Logo Glare Hover Effect */
+.navbar-logo {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+.navbar-logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.5s ease;
+}
+
+.navbar-logo:hover::before {
+  left: 100%;
+}
+
+/* Draw Outline Button - Gold */
+.draw-outline-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  z-index: 1;
+}
+
+.draw-outline-btn::before,
+.draw-outline-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #b8860b;
+  transition: all 0.4s ease;
+}
+
+.draw-outline-btn::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+  transform: scale(0, 1);
+}
+
+.draw-outline-btn::after {
+  bottom: 0;
+  right: 0;
+  border-top: none;
+  border-left: none;
+  transform: scale(1, 0);
+}
+
+.draw-outline-btn:hover::before,
+.draw-outline-btn:hover::after {
+  transform: scale(1);
+}
